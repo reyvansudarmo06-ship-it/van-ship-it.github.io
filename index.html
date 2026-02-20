@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maaf di Bulan Ramadhan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Stars */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Gradient Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 2;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #fbbf24 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        /* Islamic Pattern Overlay */
+        .pattern-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(251, 191, 36, 0.03) 35px, rgba(251, 191, 36, 0.03) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(59, 130, 246, 0.02) 35px, rgba(59, 130, 246, 0.02) 70px);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Crescent Moon Decoration */
+        .crescent-container {
+            position: fixed;
+            top: 5%;
+            right: 5%;
+            width: 150px;
+            height: 150px;
+            z-index: 4;
+            animation: gentle-rotate 20s linear infinite;
+        }
+
+        @keyframes gentle-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .crescent {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            box-shadow: -15px -5px 0 8px #fbbf24;
+            transform: rotate(-20deg);
+            filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.6));
+        }
+
+        /* Mosque Silhouette */
+        .mosque {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice"><path fill="%230f172a" d="M0,200 L0,160 Q40,160 40,140 Q40,120 60,120 L60,100 Q60,70 90,50 Q110,35 130,50 Q150,70 150,100 L150,120 L170,120 L170,90 Q170,60 190,45 Q210,30 230,45 Q250,60 250,90 L250,120 L290,120 L290,80 Q290,50 330,35 Q350,25 370,35 Q390,50 390,80 L390,120 L430,120 L430,90 Q430,60 460,40 Q480,25 500,40 Q520,60 520,90 L520,120 L560,120 L560,70 Q560,40 590,30 Q610,20 630,30 Q650,40 650,70 L650,120 L690,120 L690,80 Q690,50 720,35 Q740,25 760,35 Q780,50 780,80 L780,120 L810,120 L810,90 Q810,60 840,40 Q860,25 880,40 Q900,60 900,90 L900,120 L940,120 L940,70 Q940,40 970,30 Q990,20 1010,30 Q1030,40 1030,70 L1030,120 L1070,120 L1070,80 Q1070,50 1100,35 Q1120,25 1140,35 Q1160,50 1160,80 L1160,120 L1200,120 L1200,90 Q1200,60 1230,40 Q1250,25 1270,40 Q1290,60 1290,90 L1290,120 L1330,120 L1330,100 Q1330,70 1360,50 Q1380,35 1400,50 Q1420,70 1420,100 L1420,120 Q1440,120 1440,140 Q1440,160 1440,160 L1440,200 Z"/></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.9;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        /* Main Card */
+        .card {
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #fbbf24, #3b82f6, #fbbf24);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .ramadan-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #0f172a;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        .moon-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .moon-icon::before {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            box-shadow: -8px -3px 0 4px #fbbf24;
+            transform: rotate(-20deg);
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            color: #0f172a;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Content */
+        .content {
+            color: #334155;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .content p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 40px;
+            color: #fbbf24;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: #0f172a;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        /* Prayer Section */
+        .prayer-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 30px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prayer-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .prayer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .prayer-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .prayer-text {
+            font-size: 16px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Button */
+        .btn-container {
+            margin-top: 30px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border: none;
+            color: #0f172a;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Response Message */
+        #response {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+            border: 2px solid #86efac;
+            border-radius: 12px;
+            text-align: center;
+            color: #166534;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .crescent-container {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="stars-container" id="stars"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="pattern-overlay"></div>
+
+    <!-- Crescent Moon -->
+    <div class="crescent-container">
+        <div class="crescent"></div>
+    </div>
+
+    <!-- Mosque Silhouette -->
+    <div class="mosque"></div>
+
+    <!-- Main Card -->
+    <div class="card">
+        <div class="header">
+            <div class="ramadan-badge">
+                <span>🌙</span>
+                <span>Bulan Ramadhan</span>
+            </div>
+            
+            <div class="moon-icon"></div>
+            
+            <h1>Permohonan Maaf</h1>
+            <p class="subtitle">Di bulan yang penuh berkah ini</p>
+        </div>
+
+        <div class="content">
+            <p>Jujur gue baru inget minta maaf ke lu pas puasa gini. Sebenernya udah sering kepikiran sih cuma gak tau gimana mulainya. Takut lu bilang "lah baru sekarang".</p>
+            
+            <p>Tapi ya mau gimana lagi. Gue cuma mau bilang kalo gue nyesel sama cara gue dulu. Banyak hal yang seharusnya gue gak lakuin, banyak kata yang seharusnya gak gue ucapin.</p>
+
+            <div class="highlight-box">
+                <p style="margin: 0; font-style: italic; color: #92400e;">
+                    "Gue tau ini konyol. Minta maafnya pas bulan puasa lagi, kelihatan banget kalo gue cuma pengen dosa gue dihapusin doang. Tapi gak gitu juga sih. Gue beneran nyesel kok."
+                </p>
+            </div>
+            
+            <p>Yaudahlah gak usah panjang lebar. Gue cuma mau minta maaf aja buat semuanya. Buat yang gue lakuin, yang gue omongin, yang gue pendemin.</p>
+            
+            <p>Semoga puasa lu lancar ya. Dan semoga Allah ngasih yang terbaik buat lu.</p>
+
+            <div class="arabic-text">
+                رَمَضَان كَرِيم<br>
+                <span style="font-size: 14px; color: #64748b; font-family: 'Inter', sans-serif;">Ramadan Kareem</span>
+            </div>
+        </div>
+
+        <div class="prayer-section">
+            <div class="prayer-content">
+                <div class="prayer-title">Doa di Bulan Ramadhan</div>
+                <div class="prayer-text">
+                    "Ya Allah, ampunilah dosa-dosaku dan dosa-dosa saudaraku, terimalah taubat kami, dan berkahi kami di bulan yang mulia ini."
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button onclick="handleResponse()">
+                <span>🤲 Gue Maafin</span>
+            </button>
+        </div>
+
+        <div id="response">
+            <div class="success-icon">✨</div>
+            <div style="font-weight: 600; margin-bottom: 5px;">Jazakallah Khair</div>
+            <div style="font-size: 14px;">Makasih udah baca dan maafin. Semoga berkah!</div>
+        </div>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        function handleResponse() {
+            const response = document.getElementById('response');
+            const button = document.querySelector('button');
+            
+            response.style.display = 'block';
+            button.style.display = 'none';
+            
+            // Create confetti
+            const colors = ['#fbbf24', '#3b82f6', '#10b981', '#f59e0b', '#ec4899'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                    confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Add fall animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
